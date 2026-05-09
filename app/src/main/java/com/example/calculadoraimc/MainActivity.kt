@@ -97,7 +97,7 @@ fun CalculatorIMC(){
 
                     classificacao = when {
                         imc < 17 -> "Muito abaixo do peso"
-                        imc >= 17 && imc <= 19.49 -> "Abaixo do peso"
+                        imc >= 17 && imc <= 18.49 -> "Abaixo do peso"
                         imc >= 18.5 && imc <= 24.99 -> "Peso normal"
                         imc >= 25 && imc <= 29.99  -> "Acima do peso"
                         imc >= 30 && imc <= 34.99 -> "Obesidade I"
