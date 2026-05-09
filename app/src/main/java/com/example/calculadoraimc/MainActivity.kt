@@ -24,6 +24,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.Alignment
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,23 +54,35 @@ fun CalculatorIMC(){
         modifier = Modifier
             .fillMaxSize()
             .background(Color.LightGray)
-            .padding(16.dp)
+            .padding(20.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
     ){
-        Text(text = "Calculadora de IMC")
+        Text(
+            text = "Calculadora de IMC",
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         TextField(
             value = peso,
             onValueChange = { peso = it },
-            label = { Text("Peso (kg)") }
+            label = { Text("Peso (kg)") },
+            modifier = Modifier.fillMaxWidth()
         )
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         TextField(
             value = altura,
             onValueChange = { altura = it },
-            label = { Text("Altura (m)") }
+            label = { Text("Altura (m)") },
+            modifier = Modifier.fillMaxWidth()
         )
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         Button(
             onClick = {
@@ -96,15 +111,18 @@ fun CalculatorIMC(){
                     classificacao = ""
                 }
             }
-        ){
+        )
+        {
             Text("Calcular")
         }
 
+        Spacer(modifier = Modifier.height(16.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ){
             Text(text = resultado)
+            Spacer(modifier = Modifier.height(16.dp))
             Text(text = classificacao)
         }
     }
